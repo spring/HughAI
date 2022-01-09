@@ -15,10 +15,10 @@
 	# Check if the user wants to compile the AI
 	if    (BUILD_Java_AIINTERFACE AND NOT myName MATCHES "${AI_EXCLUDE_REGEX}")
 		set(BUILD_THIS_SKIRMISHAI TRUE)
-	else  (BUILD_Java_AIINTERFACE AND NOT myName MATCHES "${AI_EXCLUDE_REGEX}")
+	else ()
 		set(BUILD_THIS_SKIRMISHAI FALSE)
 		message("warning: ${myName} Skirmish AI will not be built!")
-	endif (BUILD_Java_AIINTERFACE AND NOT myName MATCHES "${AI_EXCLUDE_REGEX}")
+	endif ()
 
 
 	# Compile and install
@@ -169,5 +169,5 @@
 		set(wrapperJLibDir "${CMAKE_SOURCE_DIR}/AI/Wrappers/JavaOO/jlib")
 		if    (EXISTS ${wrapperJLibDir})
 			install(DIRECTORY "${wrapperJLibDir}/"              DESTINATION ${myDataDir}/jlib)
-		endif (EXISTS ${wrapperJLibDir})
-	endif (BUILD_THIS_SKIRMISHAI)
+		endif ()
+	endif ()
